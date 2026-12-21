@@ -1,10 +1,11 @@
-#import "@preview/tsinswreng-auto-heading:0.1.0": auto-heading
-#let H = auto-heading;
+#import "@local/tsinswreng-scriptorium:0.1.0": *
+//#show: _Show
+
 \-\-\-
 
 name: tsinswreng-cserr
 
-description: Tsinswreng.CsErr庫使用規範
+description: Tsinswreng.CsErr庫使用說明
 
 \-\-\-
 
@@ -43,39 +44,55 @@ public static class KeysErr{
 }
 ```
 
-	- 鍵的全路徑 = 各層 `nameof` 用 `/` 連接，例如 `User/PasswordNotMatch`。
-	- 別手寫字符串鍵名；一律 `nameof`，改名時才不會漏。
-	- `Mk(父節點, 路徑段列表, 標籤?)`；第三個參數是標籤，通常不傳（見末節「約定」）。
+	#I[鍵的全路徑 即 各層 `nameof` 用 `/` 連接,
+	例如 `User/PasswordNotMatch`]
+	#I[勿手寫字符串鍵名;
+	一律用`nameof`,
+	這樣改名時才不會漏]
+	#I[`Mk(父節點, 路徑段列表, 標籤?)`
+	第三個參數是標籤,
+	用于統一錯誤處理時篩選,
+	通常不傳,
+	不傳即默認公開 前端可見
+	]
 ]
 
-#H[怎麼用][
-	#H[拋][
+#H[用法][
+	#H[拋業務異常的寫法][
 ```cs
 // 不帶參數
 throw KeysErr.User.PasswordNotMatch.ToErr();
 
 // 帶參數：依序填進鍵名裏的 __ 位置
 throw KeysErr.Word.__NotBelongToLang__
-	.ToErr("ことば", "zh-CN")
-	.AddDebugArgs(".AddDebugArgs()是可選的", "可傳入任意多個的object")
+	.ToErr("ことば", "zh-CN")//按順序傳參
+	.AddDetails("AddDetails()是可選的", "可傳入任意多個的string", "是專門給客戶端展示的錯誤詳情")
+	.AddDebugInfo(".AddDebugInfo()是可選的", "可傳入任意多個的object", "用于查錯 不會展示給前端")
 ;
 ```
-		`ToErr` 把錯誤鍵變成 `TypedErr`,
+		`錯誤鍵.ToErr()`返回`TypedErr`,
 		它是 `Exception` 的子類,
 		故可直接 `throw`。
+		
+		建議多寫 `AddDebugInfo` 和 `AddDetails`。
 	]
 
-	// #H[序列化][//沒必要寫
-	// 	`ITypedErrView`即`ITypedErr`的視圖,
-	// 	專用于序列化與反序列化
-	// 	錯誤不傳文案，只傳「鍵 ＋ 參數」；文案由接收方用自己的語言資源翻。
-	// ]
+	#H[序列化][
+		繼承鏈:
+		TypedErr : ITypedErr : ITypedErrView
+		
+		`ITypedErrView`即`ITypedErr`的視圖,
+		專用于序列化與反序列化,
+		適用于異常對象跨進程傳輸。
+		所有`ITypedErr`都是`ITypedErrView`,
+		`ITypedErrView`可以轉成`ITypedErr`
+	]
 ]
 
 #H[注意事項][
-	- #[一個項目應當只用一份 `KeysErr`,
+	#I[一個項目應當只用一份 `KeysErr`,
 	按領域分組]
-	- #[標籤：`Mk`的第三個參數可傳多個標籤。
+	#I[標籤：`Mk`的第三個參數可傳多個標籤。
 	本庫不提供標籤。
 建議在業務項目自行定義如下:
 ````cs
