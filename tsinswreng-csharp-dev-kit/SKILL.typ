@@ -7,7 +7,7 @@
 
 name: tsinswreng-csharp-dev-kit
 
-description: C\#開發工具包。包含以下包的使用說明:CsCtx,CsEntity,CsErr,CsJson,Jsonr,CsKeyNode,CsRefl,CsSql,MsgFmtKey
+description: C\#開發工具包。包含以下包的使用說明:CsCtx,CsEntity,CsErr,CsKeyNode,CsCfg,CsJson,Jsonr,CsRefl,CsSql,MsgFmtKey
 
 \-\-\-
 
@@ -16,6 +16,6 @@ description: C\#開發工具包。包含以下包的使用說明:CsCtx,CsEntity,
 - #link("CsEntity.typ")[實體定義]
 - #link("CsKeyNode.typ")[鍵定義]
 - #link("CsErr.typ")[業務異常]
-- #link("CsCfg.typ")[配置系統]
+- #link("CsCfg.md")[配置系統]
 - #link("CsJson.typ")[Json序列化]
 - #link("CsRefl.typ")[AOT兼容的反射]
