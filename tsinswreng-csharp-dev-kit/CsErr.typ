@@ -57,7 +57,7 @@ throw KeysErr.User.PasswordNotMatch.ToErr();
 // 帶參數：依序填進鍵名裏的 __ 位置
 throw KeysErr.Word.__NotBelongToLang__
 	.ToErr("ことば", "zh-CN")
-	.AddDebugArgs(".AddDebugArgs()是可選的", "可傳入任意多個的object")
+	.AddDebugInfo(".AddDebugInfo()是可選的", "可傳入任意多個的object")
 ;
 ```
 		`ToErr` 把錯誤鍵變成 `TypedErr`,
